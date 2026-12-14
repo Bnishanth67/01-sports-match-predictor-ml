@@ -1,0 +1,18 @@
+{
+  "total_raw_records": 1429,
+  "valid_games_output": 1341,
+  "duplicates_removed": 0,
+  "missing_attendance_imputed": 0,
+  "drop_reasons": {
+    "tie_game": 4,
+    "not_completed": 80,
+    "pro_bowl_or_exhibition": 4
+  },
+  "seasons_covered": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ]
+}

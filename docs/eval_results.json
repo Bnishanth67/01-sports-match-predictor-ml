@@ -1,0 +1,38 @@
+{
+  "best_model": "random_forest",
+  "train_games": 852,
+  "test_games": 489,
+  "test_start_season": 2025,
+  "models": {
+    "baseline_home_rate": {
+      "accuracy": 0.5317,
+      "roc_auc": 0.5,
+      "log_loss": 0.6927,
+      "brier_score": 0.2498
+    },
+    "baseline_elo_only": {
+      "accuracy": 0.6339,
+      "roc_auc": 0.7008,
+      "log_loss": 0.6279,
+      "brier_score": 0.2199
+    },
+    "logistic_regression": {
+      "accuracy": 0.6646,
+      "roc_auc": 0.6981,
+      "log_loss": 0.6303,
+      "brier_score": 0.2207
+    },
+    "random_forest": {
+      "accuracy": 0.6483,
+      "roc_auc": 0.7091,
+      "log_loss": 0.6278,
+      "brier_score": 0.2191
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.6339,
+      "roc_auc": 0.6957,
+      "log_loss": 0.6375,
+      "brier_score": 0.2236
+    }
+  }
+}
