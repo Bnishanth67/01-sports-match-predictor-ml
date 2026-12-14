@@ -1,0 +1,25 @@
+name: Weekly NFL Score Refresh & Calibration Check
+
+on:
+  schedule:
+    - cron: "0 12 * * 2"
+  workflow_dispatch:
+
+jobs:
+  refresh-and-retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Scrape latest NFL games
+        run: python -m src.scraper --seasons 2022 2023 2024 2025 2026
+      - name: Clean raw JSONL & log quality report
+        run: python -m src.cleaner
+      - name: Retrain & evaluate out-of-time calibration
+        run: python -m src.train
+      - name: Run unit tests
+        run: pytest -v

@@ -1,6 +1,8 @@
 # Sports Match Predictor ML (Self-Scraped Real-World Data)
 
-End-to-end NFL outcome predictor built on self-scraped public web data (zero Kaggle CSVs), featuring messy JSONL normalization, strict zero-leakage temporal feature engineering, probability calibration, and a CLI matchup predictor.
+**Status:** `5/5 pytest passing` | **Live Interactive Demo:** `/nfl` route in `06-ai-copilot-fastapi-docker`
+
+End-to-end NFL outcome predictor built on self-scraped public web data (zero Kaggle CSVs), featuring messy JSONL normalization, strict zero-leakage temporal feature engineering, probability calibration, and a CLI + live web matchup predictor across all 32 NFL teams.
 
 ## Pipeline Architecture
 1. **Self-Sourced Scraper (`src/scraper.py`)**: Pulls raw nested NFL scoreboard JSON events across regular and postseason weeks (`2022-2026`) into `data/raw/nfl_games_raw.jsonl`.
@@ -8,6 +10,7 @@ End-to-end NFL outcome predictor built on self-scraped public web data (zero Kag
    - **Verified Run**: `1,429` raw events -> `1,341` valid games (`80` uncompleted, `4` ties, `4` exhibition games dropped).
 3. **Leakage-Free Features (`src/features.py`)**: Computes chronological pre-game Elo ratings (with home-field advantage, margin-of-victory multiplier, and offseason mean reversion), rolling 5-game win rate, points for/against/diff, rest days, short-week flags, and neutral-site indicators.
 4. **Time-Split Training & Calibration (`src/train.py`)**: Trains on `2022-2024` (`852` games) and evaluates strictly out-of-time on `2025-2026` (`489` games).
+5. **Weekly Refresh Automation (`.github/workflows/weekly-refresh.yml`)**: Scheduled Tuesday pipeline to re-scrape new NFL games, clean, retrain, and verify calibration.
 
 ## Out-of-Time Benchmark (`2025-2026`, `489` Games)
 
@@ -18,6 +21,16 @@ End-to-end NFL outcome predictor built on self-scraped public web data (zero Kag
 | Logistic Regression | 0.6646 | 0.6981 | 0.6303 | 0.2207 |
 | Random Forest (Calibrated) | 0.6483 | 0.7091 | 0.6278 | 0.2191 |
 | HistGradientBoosting (Calibrated) | 0.6339 | 0.6957 | 0.6375 | 0.2236 |
+
+## Top 5 Feature Importances (Calibrated Random Forest)
+
+| Feature | Importance |
+| :--- | :---: |
+| `elo_diff` | 20.3% |
+| `elo_win_prob` | 17.8% |
+| `point_diff_5_diff` | 10.7% |
+| `home_pts_for_5` | 10.1% |
+| `season_wp_diff` | 9.5% |
 
 ## Usage
 ```bash
